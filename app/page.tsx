@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Dashboard from "@/components/Dashboard";
 import ExpenseForm from "@/components/ExpenseForm";
 import ExpenseList from "@/components/ExpenseList";
+import ExportHub from "@/components/ExportHub";
 import { useExpenses } from "@/lib/useExpenses";
 
 type Tab = "dashboard" | "expenses";
@@ -14,6 +15,7 @@ export default function Home() {
   const { expenses, isLoaded, addExpense, updateExpense, deleteExpense } = useExpenses();
   const [activeTab, setActiveTab] = useState<Tab>("dashboard");
   const [showAddForm, setShowAddForm] = useState(false);
+  const [showExportHub, setShowExportHub] = useState(false);
 
   if (!isLoaded) {
     return (
@@ -28,7 +30,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <Header expenses={expenses} />
+      <Header expenses={expenses} onOpenExportHub={() => setShowExportHub(true)} />
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-6">
         {/* Tab Navigation */}
@@ -110,6 +112,12 @@ export default function Home() {
           />
         )}
       </main>
+
+      <ExportHub
+        expenses={expenses}
+        open={showExportHub}
+        onClose={() => setShowExportHub(false)}
+      />
     </div>
   );
 }
