@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { LayoutDashboard, List, Plus, Tag, TrendingUp } from "lucide-react";
+import { LayoutDashboard, List, Plus, Store, Tag, TrendingUp } from "lucide-react";
 import Header from "@/components/Header";
 import Dashboard from "@/components/Dashboard";
 import AnalyticsDashboard from "@/components/AnalyticsDashboard";
@@ -9,9 +9,10 @@ import ExpenseForm from "@/components/ExpenseForm";
 import ExpenseList from "@/components/ExpenseList";
 import ExportHub from "@/components/ExportHub";
 import TopExpenseCategories from "@/components/TopExpenseCategories";
+import TopVendors from "@/components/TopVendors";
 import { useExpenses } from "@/lib/useExpenses";
 
-type Tab = "dashboard" | "analytics" | "expenses" | "top-categories";
+type Tab = "dashboard" | "analytics" | "expenses" | "top-categories" | "top-vendors";
 
 export default function Home() {
   const { expenses, isLoaded, addExpense, updateExpense, deleteExpense } = useExpenses();
@@ -93,6 +94,17 @@ export default function Home() {
               <Tag size={15} />
               Top Categories
             </button>
+            <button
+              onClick={() => setActiveTab("top-vendors")}
+              className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md transition-colors ${
+                activeTab === "top-vendors"
+                  ? "bg-indigo-600 text-white shadow-sm"
+                  : "text-slate-500 hover:text-slate-700 hover:bg-slate-50"
+              }`}
+            >
+              <Store size={15} />
+              Top Vendors
+            </button>
           </div>
 
           <button
@@ -143,6 +155,9 @@ export default function Home() {
         {activeTab === "top-categories" && (
           <TopExpenseCategories expenses={expenses} />
         )}
+
+        {/* Top Vendors Tab */}
+        {activeTab === "top-vendors" && <TopVendors expenses={expenses} />}
       </main>
 
       <ExportHub
