@@ -1,14 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { LayoutDashboard, List, Plus } from "lucide-react";
+import { LayoutDashboard, List, Plus, TrendingUp } from "lucide-react";
 import Header from "@/components/Header";
 import Dashboard from "@/components/Dashboard";
+import AnalyticsDashboard from "@/components/AnalyticsDashboard";
 import ExpenseForm from "@/components/ExpenseForm";
 import ExpenseList from "@/components/ExpenseList";
 import { useExpenses } from "@/lib/useExpenses";
 
-type Tab = "dashboard" | "expenses";
+type Tab = "dashboard" | "analytics" | "expenses";
 
 export default function Home() {
   const { expenses, isLoaded, addExpense, updateExpense, deleteExpense } = useExpenses();
@@ -44,6 +45,17 @@ export default function Home() {
             >
               <LayoutDashboard size={15} />
               Dashboard
+            </button>
+            <button
+              onClick={() => setActiveTab("analytics")}
+              className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md transition-colors ${
+                activeTab === "analytics"
+                  ? "bg-indigo-600 text-white shadow-sm"
+                  : "text-slate-500 hover:text-slate-700 hover:bg-slate-50"
+              }`}
+            >
+              <TrendingUp size={15} />
+              Analytics
             </button>
             <button
               onClick={() => setActiveTab("expenses")}
@@ -100,6 +112,9 @@ export default function Home() {
 
         {/* Dashboard Tab */}
         {activeTab === "dashboard" && <Dashboard expenses={expenses} />}
+
+        {/* Analytics Tab */}
+        {activeTab === "analytics" && <AnalyticsDashboard expenses={expenses} />}
 
         {/* Expenses Tab */}
         {activeTab === "expenses" && (
