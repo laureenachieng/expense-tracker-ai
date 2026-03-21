@@ -1,16 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { LayoutDashboard, List, Plus, TrendingUp } from "lucide-react";
+import { LayoutDashboard, List, Plus, Tag, TrendingUp } from "lucide-react";
 import Header from "@/components/Header";
 import Dashboard from "@/components/Dashboard";
 import AnalyticsDashboard from "@/components/AnalyticsDashboard";
 import ExpenseForm from "@/components/ExpenseForm";
 import ExpenseList from "@/components/ExpenseList";
 import ExportHub from "@/components/ExportHub";
+import TopExpenseCategories from "@/components/TopExpenseCategories";
 import { useExpenses } from "@/lib/useExpenses";
 
-type Tab = "dashboard" | "analytics" | "expenses";
+type Tab = "dashboard" | "analytics" | "expenses" | "top-categories";
 
 export default function Home() {
   const { expenses, isLoaded, addExpense, updateExpense, deleteExpense } = useExpenses();
@@ -81,6 +82,17 @@ export default function Home() {
                 </span>
               )}
             </button>
+            <button
+              onClick={() => setActiveTab("top-categories")}
+              className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md transition-colors ${
+                activeTab === "top-categories"
+                  ? "bg-indigo-600 text-white shadow-sm"
+                  : "text-slate-500 hover:text-slate-700 hover:bg-slate-50"
+              }`}
+            >
+              <Tag size={15} />
+              Top Categories
+            </button>
           </div>
 
           <button
@@ -125,6 +137,11 @@ export default function Home() {
             onUpdate={updateExpense}
             onDelete={deleteExpense}
           />
+        )}
+
+        {/* Top Categories Tab */}
+        {activeTab === "top-categories" && (
+          <TopExpenseCategories expenses={expenses} />
         )}
       </main>
 
